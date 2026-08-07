@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual Environment
+venv/
+
+# Environment Variables
+.env
+
+# VS Code
+.vscode/
+
+# JetBrains IDE
+.idea/
+
+# Python Cache
+.pytest_cache/
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
