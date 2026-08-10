@@ -47,3 +47,9 @@ class Company(Base, BaseModel):
         "User",
         back_populates="companies"
     )
+
+    jobs = relationship(
+        "Job",
+        back_populates="company",
+        cascade="all, delete-orphan"
+    )
