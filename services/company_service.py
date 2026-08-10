@@ -9,9 +9,6 @@ def create_company(
     company: CompanyCreate,
     user_id: int,
 ) -> Company:
-    """
-    Create a new company.
-    """
 
     new_company = Company(
         name=company.name,
@@ -33,9 +30,6 @@ def get_companies(
     db: Session,
     user_id: int,
 ):
-    """
-    Get all companies for a user.
-    """
 
     return (
         db.query(Company)
@@ -49,9 +43,6 @@ def get_company(
     company_id: int,
     user_id: int,
 ):
-    """
-    Get a single company.
-    """
 
     return (
         db.query(Company)
@@ -65,31 +56,47 @@ def get_company(
 
 def update_company(
     db: Session,
-    company: Company,
-    company_data: CompanyUpdate,
+    company_id: int,
+    company: CompanyUpdate,
+    user_id: int,
 ):
-    """
-    Update a company.
-    """
 
-    update_data = company_data.model_dump(exclude_unset=True)
+    existing_company = get_company(
+        db,
+        company_id,
+        user_id,
+    )
+
+    if existing_company is None:
+        return None
+
+    update_data = company.model_dump(exclude_unset=True)
 
     for key, value in update_data.items():
-        setattr(company, key, value)
+        setattr(existing_company, key, value)
 
     db.commit()
-    db.refresh(company)
+    db.refresh(existing_company)
 
-    return company
+    return existing_company
 
 
 def delete_company(
     db: Session,
-    company: Company,
+    company_id: int,
+    user_id: int,
 ):
-    """
-    Delete a company.
-    """
 
-    db.delete(company)
+    existing_company = get_company(
+        db,
+        company_id,
+        user_id,
+    )
+
+    if existing_company is None:
+        return False
+
+    db.delete(existing_company)
     db.commit()
+
+    return True
